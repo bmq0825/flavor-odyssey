@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flavor Odyssey | API Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Async JS x Public API</p>
+          <h1>Flavor Odyssey</h1>
+          <p class="lede">
+            Curate bold weeknight menus with data from TheMealDB API. Search by vibes, filter by
+            cuisine, draw a random wildcard, and peek inside every recipe – all powered by fetch,
+            async/await, and a splash of modern UI.
+          </p>
+        </div>
+        <button class="random-btn" id="randomBtn" aria-label="Inspire me">Surprise me ✦</button>
+      </header>
+
+      <section class="panel" aria-labelledby="controlsHeading">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow" id="controlsHeading">Build your lineup</p>
+            <h2>Search, filter or loop through categories</h2>
+          </div>
+          <span class="hint">All endpoints: categories, search, filter, lookup, random</span>
+        </div>
+        <form id="searchForm" class="controls" autocomplete="off">
+          <label class="field">
+            <span>Keyword</span>
+            <input type="text" id="searchInput" name="query" placeholder="Ex. ramen, taco, pasta" />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="categorySelect" name="category">
+              <option value="">Any category</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Results</span>
+            <input type="number" id="limitInput" min="1" max="24" step="1" value="9" />
+          </label>
+          <button type="submit" class="primary-btn">Run fetch()</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-live="polite">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2 id="resultsTitle">Waiting for your first query…</h2>
+          </div>
+          <span id="statusChip" class="chip">Idle</span>
+        </div>
+        <div id="resultsGrid" class="grid"></div>
+        <p id="emptyState" class="empty">Start by searching or pick a category.</p>
+      </section>
+    </div>
+
+    <dialog id="mealDialog">
+      <article class="dialog-card">
+        <header>
+          <div>
+            <p class="eyebrow">Recipe deep dive</p>
+            <h3 id="dialogTitle"></h3>
+          </div>
+          <button type="button" id="closeDialog" aria-label="Close">×</button>
+        </header>
+        <img id="dialogImage" alt="Meal presentation" />
+        <div class="dialog-body">
+          <p class="tagline" id="dialogTags"></p>
+          <h4>Instructions</h4>
+          <p id="dialogInstructions"></p>
+          <h4>Ingredients</h4>
+          <ul id="ingredientsList"></ul>
+          <a id="dialogLink" class="primary-btn" target="_blank" rel="noopener">
+            Watch tutorial ↗
+          </a>
+        </div>
+      </article>
+    </dialog>
+
+    <template id="mealCardTemplate">
+      <article class="card">
+        <img class="card__image" alt="Meal thumbnail" loading="lazy" />
+        <div class="card__body">
+          <div class="chip chip--ghost"></div>
+          <h3></h3>
+          <p></p>
+          <button>Open recipe</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
